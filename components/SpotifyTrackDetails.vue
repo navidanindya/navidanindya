@@ -4,12 +4,12 @@
       v-if="cover"
       :src="cover.url"
       :alt="'Cover art for ' + album.name"
-      :size="64"
+      :size="96"
       loading="lazy"
-      class="rounded !object-contain"
+      class="rounded-lg !object-contain"
     />
     <div class="min-w-0 break-words">
-      <p class="!my-0 text-site-accent dark:text-site-accent-dark">
+      <p class="!my-0 leading-tight text-site-accent dark:text-site-accent-dark">
         {{ name }}
       </p>
       <p class="!my-0 text-sm">
@@ -31,6 +31,7 @@
 
 <script>
 import SpotifyIcon from '~/components/icons/SpotifyIcon.vue'
+import { spotifyThumbnail } from '~/utils/images'
 
 export default {
   components: { SpotifyIcon },
@@ -41,9 +42,9 @@ export default {
     url: { type: String, required: true }
   },
   computed: {
-    // Spotify orders album images from largest to smallest. Use its thumbnail in this row.
+    // Prefer a cover large enough for the displayed square.
     cover () {
-      return this.album.images[this.album.images.length - 1]
+      return spotifyThumbnail(this.album.images)
     }
   }
 }
