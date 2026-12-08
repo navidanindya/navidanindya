@@ -147,6 +147,11 @@ const siteConfig = (bandReleases, themeScript) => ({
     workbox: {
       // Let the update toast activate an installed worker when the visitor is ready.
       skipWaiting: false,
+      // Keep Spotify history out of the page cache so a network error cannot replay it.
+      runtimeCaching: [{
+        urlPattern: '/spotify/recently-played(?:[/?]|$)',
+        handler: 'NetworkOnly'
+      }],
       workboxExtensions: ['~/assets/service-worker/update.js']
     },
     icon: {
