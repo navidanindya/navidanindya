@@ -1,7 +1,7 @@
 <template>
   <article>
     <header class="flex items-center gap-4">
-      <square-image src="/7-minutes-band.jpg" alt="Portrait of Navid Anindya and Shezan Anik, the 7 Minutes duo" :size="96" class="rounded-lg" />
+      <square-image src="/7-minutes-band.webp" alt="Portrait of Navid Anindya and Shezan Anik, the 7 Minutes duo" :size="96" class="rounded-lg" />
       <div>
         <h1 class="!mb-0">
           7 Minutes
