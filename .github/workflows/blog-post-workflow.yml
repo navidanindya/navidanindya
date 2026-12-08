@@ -8,12 +8,27 @@ on:
 jobs:
   update:
     if: github.ref_name == github.event.repository.default_branch
+    concurrency: update-latest-writings
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: gautamkrishnar/blog-post-workflow@f177491c77670f150ab4e9b9890254d8eba4164b # 1.9.7
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: staging
+          persist-credentials: false
+      - uses: gautamkrishnar/blog-post-workflow@1.9.7
         with:
           feed_list: https://navidanindya.info/writings/feed.xml
           enable_keepalive: false
+          # Let the PR action handle the commit and push.
+          skip_commit: true
+      - uses: peter-evans/create-pull-request@v8.1.3
+        with:
+          base: staging
+          branch: bot/latest-writings
+          add-paths: README.md
+          commit-message: "docs: refresh latest writings"
+          title: "Refresh latest writings in the README"
+          body: "Sync the README with the published writings feed."
