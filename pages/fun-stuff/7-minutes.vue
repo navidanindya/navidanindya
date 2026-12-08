@@ -1,6 +1,6 @@
 <template>
   <article>
-    <header class="flex items-center gap-4">
+    <header class="flex items-start gap-4">
       <square-image src="/7-minutes-band.webp" alt="Portrait of Navid Anindya and Shezan Anik, the 7 Minutes duo" :size="96" class="rounded-lg" />
       <div>
         <h1 class="!mb-0">
@@ -52,7 +52,7 @@
       </p>
       <timeline-list :items="songs">
         <template #default="{ item: song }">
-          <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] items-center gap-3 max-[359px]:grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)] sm:grid-cols-[minmax(280px,19rem)_minmax(0,1fr)] sm:gap-5">
+          <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] items-start gap-3 max-[359px]:grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)] sm:grid-cols-[minmax(280px,19rem)_minmax(0,1fr)] sm:gap-5">
             <div class="min-w-0 sm:col-start-2 sm:row-start-1">
               <h3 :id="song.anchor" :ref="song.anchor" class="!m-0">
                 {{ song.title }}

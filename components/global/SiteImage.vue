@@ -12,7 +12,8 @@ export default {
       return h('img', { ...data, attrs })
     }
     return h('picture', { key: data.key, staticClass: 'contents' }, [
-      h('source', { attrs: { type: 'image/webp', srcset: webp } }),
+      // Keep source selection from creating a zero-width flex item and an extra gap.
+      h('source', { staticClass: 'hidden', attrs: { type: 'image/webp', srcset: webp } }),
       h('img', { ...data, attrs: { ...attrs, src: jpegPath(attrs.src) } })
     ])
   }
