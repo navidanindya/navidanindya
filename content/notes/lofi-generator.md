@@ -6,8 +6,8 @@ createdAt: "2026-11-09"
 tags: music, generative-music
 ---
 
-<!-- Keep playback muted and retain a pause control for the loop. -->
-<video autoplay muted loop controls playsinline preload="metadata" width="1280" height="720" class="aspect-video w-full rounded-lg" aria-label="Screen recording of the Lofi Generator player">
+<!-- Autoplay the muted loop inline like an animated image. -->
+<video autoplay muted loop playsinline preload="metadata" width="1280" height="720" class="aspect-video w-full rounded-lg" aria-label="Screen recording of the Lofi Generator player">
   <source src="/notes/lofi-generator.webm" type="video/webm">
 </video>
 
