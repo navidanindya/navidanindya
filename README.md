@@ -18,8 +18,8 @@ I used `docker` and `docker-compose` during development. You can also run `npm c
 ## Latest writings
 
 <!-- BLOG-POST-LIST:START -->
-- [On optimistic nihilism](https://navidanindya.info/writing/on-optimistic-nihilism)
-- [Using the Spotify API to show Now Playing in Nuxt.js](https://navidanindya.info/writing/spotify-now-playing-nuxt)
-- [Lyric attempts and some thoughts on life](https://navidanindya.info/writing/lyric-attempts)
-- [First writing!](https://navidanindya.info/writing/first-writing)
+- [On optimistic nihilism](https://navidanindya.info/writing/on-optimistic-nihilism/)
+- [Using the Spotify API to show Now Playing in Nuxt.js](https://navidanindya.info/writing/spotify-now-playing-nuxt/)
+- [Lyric attempts and some thoughts on life](https://navidanindya.info/writing/lyric-attempts/)
+- [First writing!](https://navidanindya.info/writing/first-writing/)
 <!-- BLOG-POST-LIST:END -->
