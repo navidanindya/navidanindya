@@ -6,7 +6,7 @@ createdAt: "2026-11-09"
 tags: web-development, learning
 ---
 
-![Web Skills showing its Fundamentals and Accessibility topic maps](/notes/web-skills.webp)
+![Web Skills showing its Fundamentals and Accessibility topic maps](/notes/web-skills.jpg)
 
 Web development has a lot of branches. The Web Skills map starts with HTML, CSS, and JavaScript and goes all the way to accessibility, testing, and architecture. I’d bookmark it and pick a branch the next time I get stuck on a project.
 
