@@ -1,17 +1,19 @@
 <script>
-import { webpPath } from '~/utils/images'
+import { jpegPath, webpPath } from '~/utils/images'
 
 export default {
   functional: true,
   // Keep size, styling and accessible text on the fallback image.
   render (h, { data }) {
     const attrs = { decoding: 'async', ...data.attrs }
-    const image = h('img', { ...data, attrs })
-    const webp = process.env.NODE_ENV === 'production' && webpPath(attrs.src)
-    if (!webp) { return image }
+    const webp = webpPath(attrs.src)
+    // Dev serves the original file unless the source explicitly names a WebP.
+    if (!webp || (process.env.NODE_ENV !== 'production' && webp !== attrs.src)) {
+      return h('img', { ...data, attrs })
+    }
     return h('picture', { key: data.key, staticClass: 'contents' }, [
       h('source', { attrs: { type: 'image/webp', srcset: webp } }),
-      image
+      h('img', { ...data, attrs: { ...attrs, src: jpegPath(attrs.src) } })
     ])
   }
 }

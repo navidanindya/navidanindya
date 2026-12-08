@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'fs/promises'
 import { dirname, join } from 'path'
 import { canonicalUrl, homeDescription } from './utils/socialCards'
 import { generateSocialImages } from './scripts/social-images'
-import { generateWebpImages, sizeContentImages } from './scripts/site-images'
+import { generateImageVariants, sizeContentImages } from './scripts/site-images'
 import { calendarDate, contentRoutes, normalizeContentDates } from './utils/content'
 import { bandFeedHistory, fetchBandReleases } from './utils/band'
 
@@ -147,6 +147,11 @@ const siteConfig = (bandReleases, themeScript) => ({
     workbox: {
       // Let the update toast activate an installed worker when the visitor is ready.
       skipWaiting: false,
+      // Keep Spotify history out of the page cache so a network error cannot replay it.
+      runtimeCaching: [{
+        urlPattern: '/spotify/recently-played(?:[/?]|$)',
+        handler: 'NetworkOnly'
+      }],
       workboxExtensions: ['~/assets/service-worker/update.js']
     },
     icon: {
@@ -276,7 +281,7 @@ const siteConfig = (bandReleases, themeScript) => ({
           await writeFile(path, asset.src)
         }
         await writeFile(join(generator.distPath, '404.html'), html)
-        await generateWebpImages(generator.distPath)
+        await generateImageVariants(generator.distPath)
       }
     },
     'vue-renderer:context' (context) {

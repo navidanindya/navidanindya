@@ -1,7 +1,7 @@
 <template>
   <div class="text-base xs:text-justify">
     <h1>About Me</h1>
-    <square-media-card src="/navid-anindya.jpg" alt="Navid Anindya with an acoustic guitar">
+    <square-media-card src="/navid-anindya.webp" alt="Navid Anindya with an acoustic guitar">
       <p>Some people call me <strong>Neel</strong>.</p>
       <p>A human who likes to read and learn things continuously and try to look at things with a little more enthusiasm.</p>
     </square-media-card>
