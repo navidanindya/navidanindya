@@ -1,3 +1,4 @@
+import { spotifyThumbnail } from '../../utils/images.js'
 import { fetchSpotify } from './index.js'
 
 // Return the latest Spotify history item for the project card and music page.
@@ -18,11 +19,12 @@ export const onRequestGet = async ({ env }) => {
     const { items } = await response.json()
     if (!items.length) { return Response.json(null, { headers }) }
     const { track } = items[0]
+    const cover = spotifyThumbnail(track.album.images)
     return Response.json({
       name: track.name,
       artists: track.artists.map(artist => artist.name),
       // Send the album name and just the thumbnail used by the track row.
-      album: { name: track.album.name, images: track.album.images.slice(-1) },
+      album: { name: track.album.name, images: cover ? [cover] : [] },
       url: track.external_urls.spotify
     }, { headers })
   } catch (error) {

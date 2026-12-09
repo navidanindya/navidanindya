@@ -34,11 +34,11 @@
             <div v-if="latestRelease" class="flex items-start gap-3">
               <square-image v-if="latestRelease.cover" :src="latestRelease.cover" :alt="latestRelease.coverAlt" :size="96" class="rounded-lg" />
               <div class="min-w-0">
-                <p class="!my-0 font-medium">
-                  Latest release
-                </p>
-                <p class="!my-0">
+                <p class="!my-0 font-medium leading-tight">
                   {{ latestRelease.title }} · {{ latestRelease.year }}
+                </p>
+                <p class="!my-0 text-sm">
+                  Latest release
                 </p>
                 <release-links :release="latestRelease" />
               </div>
